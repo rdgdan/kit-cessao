@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aging de carteira: o que é e como montar no Excel</title>
+<meta name="description" content="Aging de carteira (aging list): calcule dias de atraso, monte as faixas e os indicadores de inadimplência no Excel, com fórmulas testadas.">
+<link rel="canonical" href="https://rdgdan.github.io/kit-cessao/aging-de-carteira-no-excel/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aging de carteira: o que é e como montar no Excel">
+<meta property="og:description" content="Aging de carteira (aging list): calcule dias de atraso, monte as faixas e os indicadores de inadimplência no Excel, com fórmulas testadas.">
+<meta property="og:url" content="https://rdgdan.github.io/kit-cessao/aging-de-carteira-no-excel/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Kit Back Office de Cessão de Crédito">
+<meta property="og:image" content="https://rdgdan.github.io/kit-cessao/capa-kit-cessao.jpg">
+<meta name="theme-color" content="#1F3864">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F3864'/%3E%3Crect x='6' y='7' width='20' height='5' fill='%23FFC857'/%3E%3Crect x='6' y='15' width='9' height='4' fill='%23dfe5ef'/%3E%3Crect x='17' y='15' width='9' height='4' fill='%23dfe5ef'/%3E%3Crect x='6' y='22' width='9' height='4' fill='%23dfe5ef'/%3E%3Crect x='17' y='22' width='9' height='4' fill='%23dfe5ef'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Aging de carteira: o que é e como montar no Excel", "description": "Aging de carteira (aging list): calcule dias de atraso, monte as faixas e os indicadores de inadimplência no Excel, com fórmulas testadas.", "inLanguage": "pt-BR", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://rdgdan.github.io/kit-cessao/aging-de-carteira-no-excel/"}, "image": "https://rdgdan.github.io/kit-cessao/capa-kit-cessao.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kit Back Office de Cessão de Crédito", "item": "https://rdgdan.github.io/kit-cessao/"}, {"@type": "ListItem", "position": 2, "name": "Aging de carteira no Excel", "item": "https://rdgdan.github.io/kit-cessao/aging-de-carteira-no-excel/"}]}</script>
+<style>
+:root{--navy:#1F3864;--navy2:#2B4C86;--ink:#1d2433;--muted:#5b6475;--line:#dfe5ef;--soft:#f4f6fb;--accent:#FFC857;--warn:#8a5a00;--warnbg:#fff1cf}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.7;background:#fff}
+a{color:var(--navy2)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{max-width:1040px;display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
+.logo{font-weight:700;color:#fff;text-decoration:none}
+.btn{display:inline-block;background:var(--accent);color:#14213d;font-weight:800;padding:10px 20px;border-radius:10px;text-decoration:none}
+.btn:hover,.btn:focus-visible{filter:brightness(1.06)}
+nav.crumbs{font-size:.88rem;color:var(--muted);padding:18px 0 0}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;color:var(--navy);margin:12px 0 8px}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 24px}
+h2{font-size:1.45rem;line-height:1.3;color:var(--navy);margin:36px 0 8px}
+h3{font-size:1.15rem;color:var(--navy);margin:24px 0 6px}
+p,ul,ol{margin:0 0 16px}
+li{margin-bottom:6px}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0f1c36;color:#e8eefb;padding:14px 16px;border-radius:10px;overflow:auto;font-size:.9rem;line-height:1.5;margin:0 0 16px}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:0 0 16px;padding:12px 16px;background:var(--warnbg);border-left:4px solid var(--accent);border-radius:6px;color:#3b2e00}
+.tablewrap{overflow-x:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:420px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 24px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc ul{margin:0;padding-left:0;list-style:none}
+.cta{background:var(--navy);color:#fff;border-radius:14px;padding:24px;margin:36px 0}
+.cta h2{color:#fff;margin:0 0 8px;font-size:1.3rem}
+.cta p{color:#e8eefb}
+.cta a:not(.btn){color:var(--accent)}
+.more{margin:32px 0}
+.more ul{padding-left:20px}
+footer{background:#0f1c36;color:#b8c3dc;padding:26px 0;font-size:.85rem;margin-top:40px}
+footer .wrap{max-width:1040px}
+footer p{margin:0 0 8px}
+footer a{color:#dfe7fb}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../">Kit Back Office de Cessão</a><a class="btn" href="../">Ver o kit</a></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> › Aging de carteira no Excel</nav>
+<article>
+<h1>Aging de carteira: o que é e como montar no Excel</h1>
+<p class="meta">Atualizado em 9 de dezembro de 2026 · leitura de 4 min</p>
+<nav class="toc" aria-label="Neste artigo"><b>Neste artigo</b><ul><li><a href="#1-os-dados-que-voce-precisa">1. Os dados que você precisa</a></li><li><a href="#2-calcule-os-dias-de-atraso">2. Calcule os dias de atraso</a></li><li><a href="#3-defina-as-faixas">3. Defina as faixas</a></li><li><a href="#4-classifique-cada-contrato">4. Classifique cada contrato</a></li><li><a href="#5-monte-o-resumo-por-faixa">5. Monte o resumo por faixa</a></li><li><a href="#6-os-indicadores-que-todo-mundo-pede">6. Os indicadores que todo mundo pede</a></li><li><a href="#7-e-a-provisao">7. E a provisão?</a></li><li><a href="#8-erros-que-distorcem-o-aging">8. Erros que distorcem o aging</a></li></ul></nav>
+<p><strong>Aging</strong> (também chamado de <em>aging list</em> ou análise de vencimentos) é a distribuição do saldo de uma carteira por faixa de dias de atraso. Em vez de olhar um número só ("a carteira tem 8% de atraso"), você enxerga <em>onde</em> está o saldo: quanto está em dia, quanto atrasou há poucos dias e quanto já está muito vencido. É uma das leituras mais usadas em cobrança, risco de crédito e operações de carteira.</p>
+<p>Este guia monta um aging do zero no Excel. As fórmulas foram testadas no Excel para Windows em português; os nomes em inglês aparecem entre parênteses.</p>
+<h2 id="1-os-dados-que-voce-precisa">1. Os dados que você precisa</h2>
+<p>Uma linha por contrato (ou por parcela, se preferir enxergar cada vencimento):</p>
+<ul><li>identificador do contrato;</li><li><strong>saldo em aberto</strong> na data-base;</li><li><strong>vencimento</strong> da parcela mais antiga em aberto;</li><li>uma célula com a <strong>data-base</strong> (por exemplo <code>J1</code>), a data de referência do relatório.</li></ul>
+<p>Dica de governança: use sempre a mesma data-base em toda a análise. Misturar datas é a fonte mais comum de números que não batem entre áreas.</p>
+<h2 id="2-calcule-os-dias-de-atraso">2. Calcule os dias de atraso</h2>
+<p>Com o vencimento em <code>C2</code> e a data-base em <code>$J$1</code>:</p>
+<pre><code>=MÁXIMO(0;$J$1-C2)</code></pre>
+<p><em>(MAX)</em> O <code>MÁXIMO(0; …)</code> evita números negativos: quem ainda não venceu fica com zero.</p>
+<h2 id="3-defina-as-faixas">3. Defina as faixas</h2>
+<p>Monte uma pequena tabela de parâmetros, em ordem crescente do limite inferior:</p>
+<div class="tablewrap"><table><thead><tr><th>Dias a partir de</th><th>Faixa</th></tr></thead><tbody><tr><td>0</td><td>A vencer / em dia</td></tr><tr><td>1</td><td>1 a 15</td></tr><tr><td>16</td><td>16 a 30</td></tr><tr><td>31</td><td>31 a 60</td></tr><tr><td>61</td><td>61 a 90</td></tr><tr><td>91</td><td>91 a 180</td></tr><tr><td>181</td><td>181 a 360</td></tr><tr><td>361</td><td>Acima de 360</td></tr></tbody></table></div>
+<blockquote><p><strong>Cuidado com o nome das faixas.</strong> Se você digitar <code>1-15</code> numa célula, o Excel transforma em data (15/jan). Escreva "1 a 15" ou "01-15 dias" para ele tratar como texto.</p></blockquote>
+<p>As faixas acima são um exemplo comum, não uma regra: ajuste à política da sua instituição.</p>
+<h2 id="4-classifique-cada-contrato">4. Classifique cada contrato</h2>
+<p>Com a tabela de parâmetros em <code>$G$2:$H$9</code>, em <code>E2</code>:</p>
+<pre><code>=PROCV(D2;$G$2:$H$9;2;VERDADEIRO)</code></pre>
+<p><em>(VLOOKUP com correspondência aproximada)</em> O <code>VERDADEIRO</code> faz o Excel procurar o maior limite que não ultrapassa os dias de atraso: 10 dias cai em "1 a 15", 25 dias em "16 a 30", e assim por diante.</p>
+<h2 id="5-monte-o-resumo-por-faixa">5. Monte o resumo por faixa</h2>
+<p>Para cada faixa listada em <code>I2</code>, a quantidade, o saldo e o percentual do total:</p>
+<pre><code>=CONT.SE($E$2:$E$7;I2)
+=SOMASE($E$2:$E$7;I2;$B$2:$B$7)
+=SE(SOMA($B$2:$B$7)=0;0;L2/SOMA($B$2:$B$7))</code></pre>
+<p><em>(COUNTIF, SUMIF)</em> Ajuste o intervalo final (<code>$7</code>) ao tamanho da sua carteira.</p>
+<p>Um exemplo fictício com seis contratos de R$ 100,00 cada:</p>
+<div class="tablewrap"><table><thead><tr><th>Faixa</th><th>Contratos</th><th>Saldo</th><th>% do saldo</th></tr></thead><tbody><tr><td>A vencer / em dia</td><td>1</td><td>100,00</td><td>16,7%</td></tr><tr><td>1 a 15</td><td>1</td><td>100,00</td><td>16,7%</td></tr><tr><td>16 a 30</td><td>1</td><td>100,00</td><td>16,7%</td></tr><tr><td>31 a 60</td><td>1</td><td>100,00</td><td>16,7%</td></tr><tr><td>61 a 90</td><td>0</td><td>0,00</td><td>0,0%</td></tr><tr><td>91 a 180</td><td>1</td><td>100,00</td><td>16,7%</td></tr><tr><td>181 a 360</td><td>0</td><td>0,00</td><td>0,0%</td></tr><tr><td>Acima de 360</td><td>1</td><td>100,00</td><td>16,7%</td></tr></tbody></table></div>
+<h2 id="6-os-indicadores-que-todo-mundo-pede">6. Os indicadores que todo mundo pede</h2>
+<p>Percentual do saldo em atraso acima de N dias:</p>
+<pre><code>=SOMASES($B$2:$B$7;$D$2:$D$7;&quot;&gt;30&quot;)/SOMA($B$2:$B$7)</code></pre>
+<p><em>(SUMIFS)</em> Troque <code>"&gt;30"</code> por <code>"&gt;0"</code> (qualquer atraso) ou <code>"&gt;90"</code> (atraso acima de 90 dias). No exemplo acima: 83,3% do saldo em atraso, 50% acima de 30 dias e 33,3% acima de 90 dias.</p>
+<h2 id="7-e-a-provisao">7. E a provisão?</h2>
+<p>É comum acrescentar uma coluna de <strong>provisão simulada</strong>: um percentual por faixa multiplicado pelo saldo da faixa. Para estudo, funciona bem como exemplo (percentuais crescentes, de 0% nas faixas em dia até 100% nas mais vencidas).</p>
+<p>Mas atenção: <strong>os percentuais de provisão são política da instituição e dependem da regulamentação aplicável</strong>. Qualquer número usado em planilha de exemplo é meramente ilustrativo. Nunca copie percentuais de um modelo didático para um relatório real sem validar com a área de risco e a contabilidade.</p>
+<h2 id="8-erros-que-distorcem-o-aging">8. Erros que distorcem o aging</h2>
+<ul><li><strong>Usar o vencimento errado.</strong> Para o aging do contrato, o critério usual é a parcela <em>mais antiga</em> em aberto, não a mais recente. Confirme qual regra a sua instituição adota.</li><li><strong>Data-base diferente</strong> entre a extração dos saldos e o cálculo dos dias.</li><li><strong>Tratar "a vencer" como atraso</strong>, inflando o indicador.</li><li><strong>Faixas que não cobrem todos os casos</strong>: sempre inclua uma faixa final aberta ("acima de 360") para ninguém ficar de fora.</li><li><strong>Contrato quitado ou cedido</strong> ainda aparecendo na base, com saldo que já não existe.</li></ul>
+</article>
+<aside class="cta"><h2>Quer pular a montagem?</h2><p>O <strong>Kit Back Office de Cessão de Crédito</strong> inclui um aging de carteira pronto (faixas e percentuais editáveis, indicadores de atraso e provisão simulada), mais a conciliação de parcelas, o controle de lotes de cessão, um guia em PDF e um script Python. Todos os dados de exemplo são fictícios.</p><p><a class="btn" href="https://rdgdan.github.io/kit-cessao/">Conhecer o kit (R$ 37)</a></p></aside>
+<section class="more"><h2>Leia também</h2><ul><li><a href="../conciliacao-de-parcelas-no-excel/">Conciliação de parcelas no Excel</a></li><li><a href="../glossario-cessao-de-credito/">Glossário de cessão de crédito</a></li><li><a href="../fluxo-de-uma-cessao-de-credito/">Fluxo de uma cessão de crédito</a></li></ul></section>
+</main>
+<footer><div class="wrap">
+<p><a href="../conciliacao-de-parcelas-no-excel/">Conciliação de parcelas no Excel</a> · <a href="../aging-de-carteira-no-excel/">Aging de carteira no Excel</a> · <a href="../glossario-cessao-de-credito/">Glossário de cessão de crédito</a> · <a href="../fluxo-de-uma-cessao-de-credito/">Fluxo de uma cessão de crédito</a></p>
+<p>Conteúdo educativo com dados fictícios. Não constitui aconselhamento jurídico, contábil ou financeiro; regras de elegibilidade, preço e provisão dependem do contrato, do regulamento e da política de cada instituição.</p>
+<p>Contato: danspda1@gmail.com</p>
+</div></footer>
+</body>
+</html>

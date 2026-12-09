@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kit Back Office de Cessão de Crédito: planilhas, guia e script</title>
-<meta name="description" content="Três planilhas em Excel, um script em Python e um guia prático de 6 páginas para conciliar parcelas, controlar lotes de cessão e acompanhar aging de carteira.">
+<meta name="description" content="Planilhas em Excel, script em Python e guia em PDF para conciliar parcelas, controlar lotes de cessão e acompanhar o aging da carteira de crédito.">
+<link rel="canonical" href="https://rdgdan.github.io/kit-cessao/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kit Back Office de Cessão de Crédito: planilhas, guia e script">
-<meta property="og:description" content="Três planilhas em Excel, um script em Python e um guia prático de 6 páginas para conciliar parcelas, controlar lotes de cessão e acompanhar aging de carteira.">
+<meta property="og:description" content="Planilhas em Excel, script em Python e guia em PDF para conciliar parcelas, controlar lotes de cessão e acompanhar o aging da carteira de crédito.">
+<meta property="og:url" content="https://rdgdan.github.io/kit-cessao/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Kit Back Office de Cessão de Crédito">
+<meta property="og:image" content="https://rdgdan.github.io/kit-cessao/capa-kit-cessao.jpg">
 <meta name="theme-color" content="#1F3864">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F3864'/%3E%3Crect x='6' y='7' width='20' height='5' fill='%23FFC857'/%3E%3Crect x='6' y='15' width='9' height='4' fill='%23dfe5ef'/%3E%3Crect x='17' y='15' width='9' height='4' fill='%23dfe5ef'/%3E%3Crect x='6' y='22' width='9' height='4' fill='%23dfe5ef'/%3E%3Crect x='17' y='22' width='9' height='4' fill='%23dfe5ef'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Kit Back Office de Cessão de Crédito: planilhas, guia e script", "description": "Planilhas em Excel, script em Python e guia em PDF para conciliar parcelas, controlar lotes de cessão e acompanhar o aging da carteira de crédito.", "image": "https://rdgdan.github.io/kit-cessao/capa-kit-cessao.jpg", "offers": {"@type": "Offer", "url": "https://pay.kiwify.com.br/sfrtXEJ", "priceCurrency": "BRL", "price": "37.00", "availability": "https://schema.org/InStock"}}</script>
 <style>
 :root{--navy:#1F3864;--navy2:#2B4C86;--ink:#1d2433;--muted:#5b6475;--line:#dfe5ef;--soft:#f4f6fb;--accent:#FFC857;--ok:#1b7a43;--okbg:#e3f4ea;--warn:#8a5a00;--warnbg:#fff1cf;--bad:#9b1c1c;--badbg:#fde4e4}
 *{box-sizing:border-box}
@@ -39,6 +47,8 @@ h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.25;margin:0 0 8px;color:var(
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
 .card h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy)}
 .card p{margin:0;color:var(--muted);font-size:.96rem}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
 .num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;margin-bottom:10px}
 .two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .preview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto}
@@ -130,7 +140,7 @@ footer p{margin:0 0 8px}
 
 <section class="alt"><div class="wrap">
   <h2>O fluxo de uma operação, de D+0 a D+5</h2>
-  <p class="sub">O guia organiza cada marco com responsáveis, entregáveis e a ferramenta do kit que ajuda. É um modelo didático: prazos reais variam por operação e instituição.</p>
+  <p class="sub">O guia detalha cada marco com o que fazer, o entregável e a ferramenta do kit que ajuda. É um modelo didático: prazos reais variam por operação e instituição.</p>
   <div class="steps"><div class="step"><b>D+0</b><span>Corte e extração</span></div><div class="step"><b>D+1</b><span>Triagem de elegibilidade</span></div><div class="step"><b>D+2</b><span>Precificação e aprovação</span></div><div class="step"><b>D+3</b><span>Formalização e arquivos</span></div><div class="step"><b>D+4</b><span>Liquidação</span></div><div class="step"><b>D+5</b><span>Pós-liquidação e conciliação</span></div></div>
 </div></section>
 
@@ -145,6 +155,12 @@ footer p{margin:0 0 8px}
       <li>Não traz regras de elegibilidade, preço ou provisão de nenhuma instituição: isso vem do seu contrato, regulamento e política</li>
       <li>Não contém dados reais: todos os exemplos são fictícios</li></ul></div>
   </div>
+</div></section>
+
+<section id="artigos"><div class="wrap">
+  <h2>Artigos gratuitos</h2>
+  <p class="sub">Textos práticos sobre conciliação, aging e cessão de crédito, com fórmulas testadas no Excel.</p>
+  <div class="grid"><div class="card"><h3><a href="conciliacao-de-parcelas-no-excel/">Conciliação de parcelas no Excel: passo a passo com fórmulas</a></h3><p>Como conciliar parcelas esperadas e recebidas no Excel com SOMASES e CONT.SES: status, duplicidades, pagamentos sem cronograma e fechamento em zero.</p></div><div class="card"><h3><a href="aging-de-carteira-no-excel/">Aging de carteira: o que é e como montar no Excel</a></h3><p>Aging de carteira (aging list): calcule dias de atraso, monte as faixas e os indicadores de inadimplência no Excel, com fórmulas testadas.</p></div><div class="card"><h3><a href="glossario-cessao-de-credito/">Glossário de cessão de crédito: 28 termos explicados</a></h3><p>Cedente, cessionário, sacado, deságio, coobrigação, recompra, CCB, FIDC, CNAB e mais: 28 termos de cessão de crédito explicados de forma direta.</p></div><div class="card"><h3><a href="fluxo-de-uma-cessao-de-credito/">Fluxo de uma cessão de crédito: modelo de D+0 a D+5</a></h3><p>As seis etapas de uma cessão de carteira, do corte à conciliação: elegibilidade, preço, formalização, liquidação e pós-liquidação (modelo D+0 a D+5).</p></div></div>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -163,6 +179,7 @@ footer p{margin:0 0 8px}
 
 <footer><div class="wrap">
   
+  <p><a href="conciliacao-de-parcelas-no-excel/" style="color:#dfe7fb">Conciliação de parcelas no Excel</a> · <a href="aging-de-carteira-no-excel/" style="color:#dfe7fb">Aging de carteira no Excel</a> · <a href="glossario-cessao-de-credito/" style="color:#dfe7fb">Glossário de cessão de crédito</a> · <a href="fluxo-de-uma-cessao-de-credito/" style="color:#dfe7fb">Fluxo de uma cessão de crédito</a></p>
   <p>Material educacional com dados fictícios. Não constitui aconselhamento jurídico, contábil ou financeiro. Termos como FIDC, CCB e CNAB são do mercado brasileiro e aparecem para dar contexto; a mecânica de conferência vale para qualquer carteira de recebíveis.</p>
   <p>Contato: danspda1@gmail.com</p>
 </div></footer>

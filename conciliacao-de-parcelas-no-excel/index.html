@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conciliação de parcelas no Excel: passo a passo com fórmulas</title>
+<meta name="description" content="Como conciliar parcelas esperadas e recebidas no Excel com SOMASES e CONT.SES: status, duplicidades, pagamentos sem cronograma e fechamento em zero.">
+<link rel="canonical" href="https://rdgdan.github.io/kit-cessao/conciliacao-de-parcelas-no-excel/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Conciliação de parcelas no Excel: passo a passo com fórmulas">
+<meta property="og:description" content="Como conciliar parcelas esperadas e recebidas no Excel com SOMASES e CONT.SES: status, duplicidades, pagamentos sem cronograma e fechamento em zero.">
+<meta property="og:url" content="https://rdgdan.github.io/kit-cessao/conciliacao-de-parcelas-no-excel/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Kit Back Office de Cessão de Crédito">
+<meta property="og:image" content="https://rdgdan.github.io/kit-cessao/capa-kit-cessao.jpg">
+<meta name="theme-color" content="#1F3864">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F3864'/%3E%3Crect x='6' y='7' width='20' height='5' fill='%23FFC857'/%3E%3Crect x='6' y='15' width='9' height='4' fill='%23dfe5ef'/%3E%3Crect x='17' y='15' width='9' height='4' fill='%23dfe5ef'/%3E%3Crect x='6' y='22' width='9' height='4' fill='%23dfe5ef'/%3E%3Crect x='17' y='22' width='9' height='4' fill='%23dfe5ef'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Conciliação de parcelas no Excel: passo a passo com fórmulas", "description": "Como conciliar parcelas esperadas e recebidas no Excel com SOMASES e CONT.SES: status, duplicidades, pagamentos sem cronograma e fechamento em zero.", "inLanguage": "pt-BR", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://rdgdan.github.io/kit-cessao/conciliacao-de-parcelas-no-excel/"}, "image": "https://rdgdan.github.io/kit-cessao/capa-kit-cessao.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kit Back Office de Cessão de Crédito", "item": "https://rdgdan.github.io/kit-cessao/"}, {"@type": "ListItem", "position": 2, "name": "Conciliação de parcelas no Excel", "item": "https://rdgdan.github.io/kit-cessao/conciliacao-de-parcelas-no-excel/"}]}</script>
+<style>
+:root{--navy:#1F3864;--navy2:#2B4C86;--ink:#1d2433;--muted:#5b6475;--line:#dfe5ef;--soft:#f4f6fb;--accent:#FFC857;--warn:#8a5a00;--warnbg:#fff1cf}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.7;background:#fff}
+a{color:var(--navy2)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{max-width:1040px;display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
+.logo{font-weight:700;color:#fff;text-decoration:none}
+.btn{display:inline-block;background:var(--accent);color:#14213d;font-weight:800;padding:10px 20px;border-radius:10px;text-decoration:none}
+.btn:hover,.btn:focus-visible{filter:brightness(1.06)}
+nav.crumbs{font-size:.88rem;color:var(--muted);padding:18px 0 0}
+nav.crumbs a{color:var(--muted)}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;color:var(--navy);margin:12px 0 8px}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 24px}
+h2{font-size:1.45rem;line-height:1.3;color:var(--navy);margin:36px 0 8px}
+h3{font-size:1.15rem;color:var(--navy);margin:24px 0 6px}
+p,ul,ol{margin:0 0 16px}
+li{margin-bottom:6px}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0f1c36;color:#e8eefb;padding:14px 16px;border-radius:10px;overflow:auto;font-size:.9rem;line-height:1.5;margin:0 0 16px}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:0 0 16px;padding:12px 16px;background:var(--warnbg);border-left:4px solid var(--accent);border-radius:6px;color:#3b2e00}
+.tablewrap{overflow-x:auto;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:420px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 24px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc ul{margin:0;padding-left:0;list-style:none}
+.cta{background:var(--navy);color:#fff;border-radius:14px;padding:24px;margin:36px 0}
+.cta h2{color:#fff;margin:0 0 8px;font-size:1.3rem}
+.cta p{color:#e8eefb}
+.cta a:not(.btn){color:var(--accent)}
+.more{margin:32px 0}
+.more ul{padding-left:20px}
+footer{background:#0f1c36;color:#b8c3dc;padding:26px 0;font-size:.85rem;margin-top:40px}
+footer .wrap{max-width:1040px}
+footer p{margin:0 0 8px}
+footer a{color:#dfe7fb}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="../">Kit Back Office de Cessão</a><a class="btn" href="../">Ver o kit</a></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Você está em"><a href="../">Início</a> › Conciliação de parcelas no Excel</nav>
+<article>
+<h1>Conciliação de parcelas no Excel: passo a passo com fórmulas</h1>
+<p class="meta">Atualizado em 9 de dezembro de 2026 · leitura de 4 min</p>
+<nav class="toc" aria-label="Neste artigo"><b>Neste artigo</b><ul><li><a href="#1-monte-as-tres-abas">1. Monte as três abas</a></li><li><a href="#2-as-formulas-da-aba-conciliacao">2. As fórmulas da aba Conciliação</a></li><li><a href="#3-classifique-cada-parcela">3. Classifique cada parcela</a></li><li><a href="#4-ache-o-que-entrou-sem-cronograma">4. Ache o que entrou sem cronograma</a></li><li><a href="#5-feche-o-total-em-zero">5. Feche o total em zero</a></li><li><a href="#6-causas-comuns-de-divergencia">6. Causas comuns de divergência</a></li><li><a href="#7-limites-do-excel">7. Limites do Excel</a></li></ul></nav>
+<p>Conciliar parcelas (ou conciliação de recebimentos) é cruzar duas listas: o que <strong>deveria</strong> ter entrado (o cronograma) e o que <strong>de fato</strong> entrou (os pagamentos). A diferença entre elas é onde moram os erros: pagamento a menor, a maior, lançamento duplicado, parcela que nunca chegou e dinheiro que caiu sem cronograma correspondente.</p>
+<p>Este passo a passo usa só Excel, sem macro. As fórmulas foram testadas no Excel para Windows em português; os nomes em inglês aparecem entre parênteses.</p>
+<h2 id="1-monte-as-tres-abas">1. Monte as três abas</h2>
+<ul><li><strong>Esperado</strong>: uma linha por parcela devida. Colunas: contrato, nº da parcela, vencimento, valor esperado.</li><li><strong>Recebido</strong>: uma linha por pagamento. Colunas: contrato, nº da parcela, data do pagamento, valor.</li><li><strong>Conciliação</strong>: uma linha por parcela esperada, com as fórmulas abaixo.</li></ul>
+<p>A <strong>chave</strong> de cruzamento é <em>contrato + número da parcela</em>. Garanta que os dois lados escrevem a chave do mesmo jeito: sem espaço sobrando (função <code>ARRUMAR</code>, em inglês <code>TRIM</code>), sem diferença de maiúsculas (<code>MAIÚSCULA</code>, <code>UPPER</code>) e sem zeros à esquerda perdidos quando o número vira texto.</p>
+<h2 id="2-as-formulas-da-aba-conciliacao">2. As fórmulas da aba Conciliação</h2>
+<p>Considere que a linha 2 traz o contrato em <code>A2</code>, a parcela em <code>B2</code>, o vencimento em <code>C2</code> e o valor esperado em <code>D2</code>.</p>
+<p><strong>Valor recebido</strong> (soma de tudo o que entrou para aquela parcela):</p>
+<pre><code>=SOMASES(Recebido!$D$2:$D$2000;Recebido!$A$2:$A$2000;A2;Recebido!$B$2:$B$2000;B2)</code></pre>
+<p><em>(em inglês: SUMIFS)</em></p>
+<p><strong>Diferença</strong> (recebido menos esperado), em <code>F2</code>:</p>
+<pre><code>=E2-D2</code></pre>
+<p><strong>Quantidade de lançamentos</strong> para a parcela, em <code>G2</code>:</p>
+<pre><code>=CONT.SES(Recebido!$A$2:$A$2000;A2;Recebido!$B$2:$B$2000;B2)</code></pre>
+<p><em>(COUNTIFS)</em></p>
+<p><strong>Data do pagamento</strong>, em <code>H2</code> (a última data lançada, ou vazio se nada entrou):</p>
+<pre><code>=SE(G2=0;&quot;&quot;;MÁXIMOSES(Recebido!$C$2:$C$2000;Recebido!$A$2:$A$2000;A2;Recebido!$B$2:$B$2000;B2))</code></pre>
+<p><em>(IF e MAXIFS; <code>MÁXIMOSES</code> existe no Excel 2019 e no Microsoft 365)</em></p>
+<p><strong>Dias de atraso</strong>, em <code>I2</code>:</p>
+<pre><code>=SE(H2=&quot;&quot;;&quot;&quot;;MÁXIMO(0;H2-C2))</code></pre>
+<h2 id="3-classifique-cada-parcela">3. Classifique cada parcela</h2>
+<p>Defina uma célula de <strong>tolerância</strong> (por exemplo <code>L1 = 0,05</code>) para absorver diferenças de centavos por arredondamento. Em <code>J2</code>:</p>
+<pre><code>=SE(G2=0;&quot;Não recebido&quot;;SE(G2&gt;1;&quot;Lançamento duplicado&quot;;SE(ABS(F2)&lt;=$L$1;&quot;Conciliado&quot;;SE(F2&lt;0;&quot;Pago a menor&quot;;&quot;Pago a maior&quot;))))</code></pre>
+<p>Com um exemplo fictício, o resultado fica assim:</p>
+<div class="tablewrap"><table><thead><tr><th>Contrato</th><th>Parcela</th><th>Esperado</th><th>Recebido</th><th>Lançamentos</th><th>Status</th></tr></thead><tbody><tr><td>C1</td><td>1</td><td>100,00</td><td>100,00</td><td>1</td><td>Conciliado</td></tr><tr><td>C1</td><td>2</td><td>100,00</td><td>90,00</td><td>1</td><td>Pago a menor</td></tr><tr><td>C2</td><td>1</td><td>200,00</td><td>400,00</td><td>2</td><td>Lançamento duplicado</td></tr><tr><td>C2</td><td>2</td><td>200,00</td><td>0,00</td><td>0</td><td>Não recebido</td></tr><tr><td>C3</td><td>1</td><td>50,00</td><td>60,00</td><td>1</td><td>Pago a maior</td></tr></tbody></table></div>
+<p>Repare que a ordem das regras importa: primeiro "nada entrou", depois "entrou mais de uma vez", só então comparamos valores.</p>
+<h2 id="4-ache-o-que-entrou-sem-cronograma">4. Ache o que entrou sem cronograma</h2>
+<p>A conciliação acima parte do cronograma, então ela <strong>não enxerga</strong> um pagamento cuja parcela não existe no cronograma. Na aba Recebido, em uma coluna ao lado, use:</p>
+<pre><code>=SE(A2=&quot;&quot;;&quot;&quot;;SE(CONT.SES(Esperado!$A$2:$A$2000;A2;Esperado!$B$2:$B$2000;B2)=0;&quot;Sem cronograma&quot;;&quot;OK&quot;))</code></pre>
+<p>Tudo que aparecer como "Sem cronograma" é dinheiro para investigar: contrato digitado errado, parcela renumerada, pagamento de outra carteira.</p>
+<h2 id="5-feche-o-total-em-zero">5. Feche o total em zero</h2>
+<p>A conferência final garante que nada ficou de fora:</p>
+<blockquote><p>total recebido na aba Recebido − recebido conciliado (soma da coluna E) − recebido sem cronograma = <strong>0</strong></p></blockquote>
+<p>Numa célula livre da aba Conciliação:</p>
+<pre><code>=SOMA(Recebido!$D$2:$D$2000)-SOMA($E$2:$E$2000)-SOMASE(Recebido!$E$2:$E$2000;&quot;Sem cronograma&quot;;Recebido!$D$2:$D$2000)</code></pre>
+<p><em>(SUM e SUMIF)</em> No exemplo fictício acima: 680,00 recebidos = 650,00 conciliados + 30,00 sem cronograma, e o resultado é zero.</p>
+<p>Se não der zero, há linha fora do intervalo das fórmulas, chave duplicada na aba Esperado ou valor digitado como texto.</p>
+<h2 id="6-causas-comuns-de-divergencia">6. Causas comuns de divergência</h2>
+<ul><li><strong>Duplicidade</strong>: o mesmo pagamento importado duas vezes.</li><li><strong>Competência trocada</strong>: o pagamento da parcela 3 foi lançado como parcela 2.</li><li><strong>Renumeração</strong>: o cronograma foi refeito e a numeração não bate mais.</li><li><strong>Arredondamento</strong>: diferença de centavos entre sistemas (é para isso que existe a tolerância).</li><li><strong>Pagamento parcial</strong>: cai em duas datas; a soma fecha, mas os dois lançamentos aparecem como "duplicado" se você não tratar o caso.</li></ul>
+<h2 id="7-limites-do-excel">7. Limites do Excel</h2>
+<p>As fórmulas acima cobrem até 2.000 linhas de pagamentos. Para volumes maiores, o Excel começa a ficar lento e a conferência manual deixa de ser viável. Nesse ponto vale migrar a mesma lógica para um script ou para o Power Query.</p>
+</article>
+<aside class="cta"><h2>Quer pular a montagem?</h2><p>O <strong>Kit Back Office de Cessão de Crédito</strong> traz essa conciliação pronta em Excel, com os cinco status, a checagem de recebidos sem cronograma e o fechamento em zero, além de um controle de lotes de cessão, um aging de carteira, um guia em PDF e um script Python que faz a mesma conciliação por linha de comando. Todos os dados de exemplo são fictícios.</p><p><a class="btn" href="https://rdgdan.github.io/kit-cessao/">Conhecer o kit (R$ 37)</a></p></aside>
+<section class="more"><h2>Leia também</h2><ul><li><a href="../aging-de-carteira-no-excel/">Aging de carteira no Excel</a></li><li><a href="../glossario-cessao-de-credito/">Glossário de cessão de crédito</a></li><li><a href="../fluxo-de-uma-cessao-de-credito/">Fluxo de uma cessão de crédito</a></li></ul></section>
+</main>
+<footer><div class="wrap">
+<p><a href="../conciliacao-de-parcelas-no-excel/">Conciliação de parcelas no Excel</a> · <a href="../aging-de-carteira-no-excel/">Aging de carteira no Excel</a> · <a href="../glossario-cessao-de-credito/">Glossário de cessão de crédito</a> · <a href="../fluxo-de-uma-cessao-de-credito/">Fluxo de uma cessão de crédito</a></p>
+<p>Conteúdo educativo com dados fictícios. Não constitui aconselhamento jurídico, contábil ou financeiro; regras de elegibilidade, preço e provisão dependem do contrato, do regulamento e da política de cada instituição.</p>
+<p>Contato: danspda1@gmail.com</p>
+</div></footer>
+</body>
+</html>
