@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Back Office de Cessão de Crédito: planilhas, guia e script</title>
+<meta name="description" content="Três planilhas em Excel, um script em Python e um guia prático de 6 páginas para conciliar parcelas, controlar lotes de cessão e acompanhar aging de carteira.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kit Back Office de Cessão de Crédito: planilhas, guia e script">
+<meta property="og:description" content="Três planilhas em Excel, um script em Python e um guia prático de 6 páginas para conciliar parcelas, controlar lotes de cessão e acompanhar aging de carteira.">
+<meta name="theme-color" content="#1F3864">
+<style>
+:root{--navy:#1F3864;--navy2:#2B4C86;--ink:#1d2433;--muted:#5b6475;--line:#dfe5ef;--soft:#f4f6fb;--accent:#FFC857;--ok:#1b7a43;--okbg:#e3f4ea;--warn:#8a5a00;--warnbg:#fff1cf;--bad:#9b1c1c;--badbg:#fde4e4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+a{color:var(--navy2)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:var(--navy);color:#fff}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
+.logo{font-weight:700;letter-spacing:.2px}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:56px 0 64px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;font-size:.85rem;margin-bottom:16px}
+h1{font-size:clamp(1.8rem,4.2vw,2.8rem);line-height:1.15;margin:0 0 16px;max-width:20em}
+.lead{font-size:1.15rem;max-width:40em;margin:0 0 24px;color:#e8eefb}
+.hero ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:8px}
+.hero li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:10px}
+.buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.price{font-size:2rem;font-weight:800}
+.price small{display:block;font-size:.8rem;font-weight:400;color:#cfd9ef}
+.btn{display:inline-block;background:var(--accent);color:#14213d;font-weight:800;padding:14px 28px;border-radius:10px;text-decoration:none;font-size:1.05rem;border:0;cursor:pointer}
+.btn:hover,.btn:focus-visible{filter:brightness(1.06);outline:3px solid #fff3;outline-offset:2px}
+.btn[aria-disabled=true]{background:#c9d2e6;color:#44506b;cursor:not-allowed;filter:none}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.25;margin:0 0 8px;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 28px;max-width:44em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;margin-bottom:10px}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.preview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto}
+.preview h3{margin:0 0 4px;color:var(--navy);font-size:1rem}
+.tag{display:inline-block;background:var(--warnbg);color:var(--warn);font-size:.75rem;padding:2px 8px;border-radius:6px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:420px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700;background:#e9eef9}
+.chip{display:inline-block;padding:1px 9px;border-radius:6px;font-size:.82rem}
+.c-ok{background:var(--okbg);color:var(--ok)}.c-warn{background:var(--warnbg);color:var(--warn)}.c-bad{background:var(--badbg);color:var(--bad)}
+.note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.bars{display:grid;gap:7px;margin-top:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 52px;align-items:center;gap:8px;font-size:.85rem}
+.bar i{display:block;height:14px;background:var(--navy2);border-radius:4px}
+.bar span:last-child{text-align:right;color:var(--muted)}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.step{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy2);border-radius:10px;padding:14px}
+.step b{display:block;color:var(--navy2);font-size:1.1rem}
+.step span{font-size:.9rem;color:var(--muted)}
+.yn{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.yn ul{margin:8px 0 0;padding-left:20px}
+.yn li{margin-bottom:6px}
+.yes h3{color:var(--ok)}.no h3{color:var(--bad)}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details p{margin:10px 0 0;color:var(--muted)}
+.final{background:var(--navy);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final .buy{justify-content:center}
+footer{background:#0f1c36;color:#b8c3dc;padding:28px 0;font-size:.85rem}
+footer p{margin:0 0 8px}
+@media(max-width:560px){.hero{padding:40px 0 48px}.bar{grid-template-columns:84px 1fr 46px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo">Kit Back Office de Cessão</span><a class="btn" aria-disabled="true" role="button" tabindex="-1">Em breve</a></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">Para quem trabalha com crédito, cessão e recebíveis</span>
+  <h1>Conciliação, lotes de cessão e aging de carteira, organizados desde o primeiro dia</h1>
+  <p class="lead">Três planilhas em Excel, um script em Python e um guia prático de 6 páginas. Cole os seus dados no lugar dos de exemplo e acompanhe parcelas, recompras e atrasos sem montar tudo do zero.</p>
+  <ul>
+    <li>3 planilhas Excel + script Python + guia em PDF</li>
+    <li>Dados de exemplo fictícios para você testar antes</li>
+    <li>Fórmulas abertas: você vê e ajusta cada regra</li>
+  </ul>
+  <div class="buy"><div class="price">R$ 37<small>pagamento único · download digital</small></div><a class="btn" aria-disabled="true" role="button" tabindex="-1">Em breve</a></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Toda carteira nova vira uma planilha nova</h2>
+  <p class="sub">Chave de contrato escrita de dois jeitos, pagamento duplicado, parcela que não bate com o cronograma. O kit traz uma estrutura pronta para cruzar as listas, classificar cada parcela e explicar cada diferença, em vez de começar do zero a cada operação.</p>
+</div></section>
+
+<section class="alt" id="kit"><div class="wrap">
+  <h2>O que vem no kit</h2>
+  <p class="sub">Tudo em arquivos que você abre, lê e adapta.</p>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>Conciliação de Parcelas</h3><p>Cruza o cronograma esperado com os pagamentos recebidos por contrato e parcela. Classifica em conciliado, pago a menor, pago a maior, não recebido e duplicado. Mostra pagamentos sem cronograma e um fechamento que precisa dar zero.</p></div>
+    <div class="card"><span class="num">2</span><h3>Controle de Lotes de Cessão</h3><p>Lotes e contratos com valor de face, valor de aquisição e deságio calculado. Recompras por motivo, prazo até a liquidação e um checklist de conferência com 14 itens.</p></div>
+    <div class="card"><span class="num">3</span><h3>Aging de Carteira</h3><p>Saldo por faixa de atraso, percentual acima de 30 e de 90 dias e provisão simulada. Faixas e percentuais editáveis; os de exemplo são ilustrativos.</p></div>
+    <div class="card"><span class="num">4</span><h3>Guia prático em PDF</h3><p>6 páginas com glossário de 29 termos, o fluxo de uma operação de D+0 a D+5, as causas mais comuns de divergência, indicadores e boas práticas com dados.</p></div>
+    <div class="card"><span class="num">5</span><h3>Bônus: script em Python</h3><p>A mesma conciliação por linha de comando, para arquivos grandes. Usa só a biblioteca padrão e vem com CSVs de exemplo.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Veja por dentro</h2>
+  <p class="sub">Prévia das abas de resumo, calculadas com os dados de exemplo que acompanham o kit.</p>
+  <div class="two">
+    <div class="preview">
+      <span class="tag">Dados fictícios</span>
+      <h3>Conciliação: resumo por status</h3>
+      <table><thead><tr><th>Status</th><th class="n">Qtde</th><th class="n">Valor esperado</th><th class="n">Valor recebido</th></tr></thead>
+      <tbody><tr><td><span class="chip c-ok">Conciliado</span></td><td class="n">92</td><td class="n">R$ 64.454,98</td><td class="n">R$ 64.454,98</td></tr><tr><td><span class="chip c-warn">Pago a menor</span></td><td class="n">10</td><td class="n">R$ 9.209,71</td><td class="n">R$ 6.828,79</td></tr><tr><td><span class="chip c-warn">Pago a maior</span></td><td class="n">5</td><td class="n">R$ 3.333,96</td><td class="n">R$ 3.431,46</td></tr><tr><td><span class="chip c-bad">Não recebido</span></td><td class="n">10</td><td class="n">R$ 8.348,29</td><td class="n">R$ 0,00</td></tr><tr><td><span class="chip c-bad">Lançamento duplicado</span></td><td class="n">3</td><td class="n">R$ 1.719,14</td><td class="n">R$ 3.438,28</td></tr><tr class="total"><td>Total</td><td class="n">120</td><td class="n">R$ 87.066,08</td><td class="n">R$ 78.153,51</td></tr></tbody></table>
+      <p class="note">Recebidos sem cronograma: 3 (R$ 940,30). Fechamento: R$ 0,00.</p>
+    </div>
+    <div class="preview">
+      <span class="tag">Dados fictícios</span>
+      <h3>Aging: % do saldo por faixa de atraso</h3>
+      <div class="bars"><div class="bar"><span>A vencer / em dia</span><i style="width:100%"></i><span>47,8%</span></div><div class="bar"><span>1-15 dias</span><i style="width:44%"></i><span>21,1%</span></div><div class="bar"><span>16-30</span><i style="width:21%"></i><span>9,9%</span></div><div class="bar"><span>31-60</span><i style="width:12%"></i><span>5,7%</span></div><div class="bar"><span>61-90</span><i style="width:10%"></i><span>5,0%</span></div><div class="bar"><span>91-180</span><i style="width:12%"></i><span>5,7%</span></div><div class="bar"><span>181-360</span><i style="width:7%"></i><span>3,2%</span></div><div class="bar"><span>Acima de 360</span><i style="width:4%"></i><span>1,7%</span></div></div>
+      <p class="note">Carteira de exemplo: 180 linhas, R$ 291.612,64. Provisão simulada de 9,5% do saldo, com percentuais ilustrativos.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>O fluxo de uma operação, de D+0 a D+5</h2>
+  <p class="sub">O guia organiza cada marco com responsáveis, entregáveis e a ferramenta do kit que ajuda. É um modelo didático: prazos reais variam por operação e instituição.</p>
+  <div class="steps"><div class="step"><b>D+0</b><span>Corte e extração</span></div><div class="step"><b>D+1</b><span>Triagem de elegibilidade</span></div><div class="step"><b>D+2</b><span>Precificação e aprovação</span></div><div class="step"><b>D+3</b><span>Formalização e arquivos</span></div><div class="step"><b>D+4</b><span>Liquidação</span></div><div class="step"><b>D+5</b><span>Pós-liquidação e conciliação</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="yn">
+    <div class="yes"><h3>Para quem é</h3><ul>
+      <li>Analistas e assistentes de back office, operações e controladoria de crédito</li>
+      <li>Quem está começando em cessão de crédito, FIDC, factoring ou fintech e quer um roteiro</li>
+      <li>Quem monta estas planilhas do zero toda vez e quer um ponto de partida organizado</li></ul></div>
+    <div class="no"><h3>O que o kit não é</h3><ul>
+      <li>Não é consultoria jurídica, contábil ou financeira</li>
+      <li>Não traz regras de elegibilidade, preço ou provisão de nenhuma instituição: isso vem do seu contrato, regulamento e política</li>
+      <li>Não contém dados reais: todos os exemplos são fictícios</li></ul></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Requisitos</h2>
+  <p class="sub">Testado no Excel para Windows. A planilha de conciliação usa a função MAXIFS, disponível no Excel 2019 e no Microsoft 365. Google Sheets, Excel para Mac e LibreOffice não foram testados. O script em Python é opcional e foi testado no Python 3.11.</p>
+  <h2 style="margin-top:28px">Perguntas frequentes</h2>
+  <details><summary>Posso usar com meus dados reais?</summary><p>Sim, mas teste primeiro com os dados de exemplo e confira alguns casos à mão. Em planilhas compartilhadas, use IDs em vez de nome ou CPF.</p></details><details><summary>Quantas linhas aguenta?</summary><p>A conciliação vem pronta para 1.000 parcelas (dá para copiar as fórmulas para baixo) e o aging para 2.000 linhas. Para volumes maiores, use o script em Python.</p></details><details><summary>Serve para a regra da minha empresa?</summary><p>É um ponto de partida. Faixas, tolerância, status e checklist são editáveis, e as fórmulas ficam abertas para você ajustar.</p></details><details><summary>Como recebo os arquivos?</summary><p>Depois da confirmação do pagamento, o acesso é feito pela área de membros da Kiwify.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Comece com os seus dados ainda hoje</h2>
+  <p class="sub" style="margin-left:auto;margin-right:auto;color:#cfd9ef">Kit completo em português: 3 planilhas, guia em PDF e script em Python.</p>
+  <div class="buy"><div class="price">R$ 37<small>pagamento único · download digital</small></div><a class="btn" aria-disabled="true" role="button" tabindex="-1">Em breve</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  
+  <p>Material educacional com dados fictícios. Não constitui aconselhamento jurídico, contábil ou financeiro. Termos como FIDC, CCB e CNAB são do mercado brasileiro e aparecem para dar contexto; a mecânica de conferência vale para qualquer carteira de recebíveis.</p>
+  
+</div></footer>
+</body>
+</html>
