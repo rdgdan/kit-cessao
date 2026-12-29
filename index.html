@@ -111,11 +111,11 @@ footer p{margin:0 0 8px}
   <h2>O que vem no kit</h2>
   <p class="sub">Tudo em arquivos que você abre, lê e adapta.</p>
   <div class="grid">
-    <div class="card"><span class="num">1</span><h3>Conciliação de Parcelas</h3><p>Cruza o cronograma esperado com os pagamentos recebidos por contrato e parcela. Classifica em conciliado, pago a menor, pago a maior, não recebido e duplicado. Mostra pagamentos sem cronograma e um fechamento que precisa dar zero.</p></div>
-    <div class="card"><span class="num">2</span><h3>Controle de Lotes de Cessão</h3><p>Lotes e contratos com valor de face, valor de aquisição e deságio calculado. Recompras por motivo, prazo até a liquidação e um checklist de conferência com 14 itens.</p></div>
-    <div class="card"><span class="num">3</span><h3>Aging de Carteira</h3><p>Saldo por faixa de atraso, percentual acima de 30 e de 90 dias e provisão simulada. Faixas e percentuais editáveis; os de exemplo são ilustrativos.</p></div>
+    <div class="card"><span class="num">1</span><h3>Conciliação de Parcelas</h3><p>Cruza o cronograma esperado com os pagamentos recebidos por contrato e parcela. Classifica em conciliado, pago em partes, pago a menor, pago a maior, não recebido e duplicado. Lista as pendências por valor, mostra pagamentos sem cronograma e um fechamento que precisa dar zero.</p></div>
+    <div class="card"><span class="num">2</span><h3>Controle de Lotes de Cessão</h3><p>Lotes e contratos com valor de face, valor de aquisição e deságio calculado. Recompras por motivo, prazo até a liquidação e um checklist de 14 itens para cada lote.</p></div>
+    <div class="card"><span class="num">3</span><h3>Aging de Carteira</h3><p>Saldo por faixa de atraso, percentual acima de 30 e de 90 dias e provisão simulada. Maiores clientes e comparação entre duas datas. Faixas e percentuais editáveis; os de exemplo são ilustrativos.</p></div>
     <div class="card"><span class="num">4</span><h3>Guia prático em PDF</h3><p>6 páginas com glossário de 29 termos, o fluxo de uma operação de D+0 a D+5, as causas mais comuns de divergência, indicadores e boas práticas com dados.</p></div>
-    <div class="card"><span class="num">5</span><h3>Bônus: script em Python</h3><p>A mesma conciliação por linha de comando, para arquivos grandes. Usa só a biblioteca padrão e vem com CSVs de exemplo.</p></div>
+    <div class="card"><span class="num">5</span><h3>Bônus: script em Python</h3><p>A mesma conciliação por linha de comando, para arquivos grandes. Lê CSV no padrão brasileiro (ponto e vírgula e decimal com vírgula), usa só a biblioteca padrão e vem com exemplos.</p></div>
   </div>
 </div></section>
 
@@ -127,7 +127,7 @@ footer p{margin:0 0 8px}
       <span class="tag">Dados fictícios</span>
       <h3>Conciliação: resumo por status</h3>
       <table><thead><tr><th>Status</th><th class="n">Qtde</th><th class="n">Valor esperado</th><th class="n">Valor recebido</th></tr></thead>
-      <tbody><tr><td><span class="chip c-ok">Conciliado</span></td><td class="n">92</td><td class="n">R$ 64.454,98</td><td class="n">R$ 64.454,98</td></tr><tr><td><span class="chip c-warn">Pago a menor</span></td><td class="n">10</td><td class="n">R$ 9.209,71</td><td class="n">R$ 6.828,79</td></tr><tr><td><span class="chip c-warn">Pago a maior</span></td><td class="n">5</td><td class="n">R$ 3.333,96</td><td class="n">R$ 3.431,46</td></tr><tr><td><span class="chip c-bad">Não recebido</span></td><td class="n">10</td><td class="n">R$ 8.348,29</td><td class="n">R$ 0,00</td></tr><tr><td><span class="chip c-bad">Lançamento duplicado</span></td><td class="n">3</td><td class="n">R$ 1.719,14</td><td class="n">R$ 3.438,28</td></tr><tr class="total"><td>Total</td><td class="n">120</td><td class="n">R$ 87.066,08</td><td class="n">R$ 78.153,51</td></tr></tbody></table>
+      <tbody><tr><td><span class="chip c-ok">Conciliado</span></td><td class="n">89</td><td class="n">R$ 62.525,39</td><td class="n">R$ 62.525,39</td></tr><tr><td><span class="chip c-ok">Pago em partes</span></td><td class="n">3</td><td class="n">R$ 1.929,59</td><td class="n">R$ 1.929,59</td></tr><tr><td><span class="chip c-warn">Pago a menor</span></td><td class="n">10</td><td class="n">R$ 9.209,71</td><td class="n">R$ 6.828,79</td></tr><tr><td><span class="chip c-warn">Pago a maior</span></td><td class="n">5</td><td class="n">R$ 3.333,96</td><td class="n">R$ 3.431,46</td></tr><tr><td><span class="chip c-bad">Não recebido</span></td><td class="n">10</td><td class="n">R$ 8.348,29</td><td class="n">R$ 0,00</td></tr><tr><td><span class="chip c-bad">Lançamento duplicado</span></td><td class="n">3</td><td class="n">R$ 1.719,14</td><td class="n">R$ 3.438,28</td></tr><tr class="total"><td>Total</td><td class="n">120</td><td class="n">R$ 87.066,08</td><td class="n">R$ 78.153,51</td></tr></tbody></table>
       <p class="note">Recebidos sem cronograma: 3 (R$ 940,30). Fechamento: R$ 0,00.</p>
     </div>
     <div class="preview">
